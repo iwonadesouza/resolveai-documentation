@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ResolveAI customer support management prototype">
+    <title>ResolveAI | Support Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <span>ResolveAI</span>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <span>▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="tickets">
+                        <span>▤</span>
+                        Tickets
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">ADMINISTRATION</p>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <span>⚙</span>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <strong>Jordan Davis</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Application -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div class="breadcrumb">
+                    Workspace / <strong id="page-title">Dashboard</strong>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" placeholder="Search...">
+                    </div>
+
+                    <button class="notification-button" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="header-avatar">JD</div>
+                </div>
+
+            </header>
+
+            <!-- Page Content -->
+            <section id="page-content" class="page-content">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Welcome back, Jordan</h1>
+                        <p>Here's what's happening with your support team today.</p>
+                    </div>
+
+                    <button class="primary-button">
+                        + Create Ticket
+                    </button>
+                </div>
+
+                <div class="welcome-placeholder">
+                    <h2>ResolveAI Dashboard</h2>
+                    <p>Your support workspace is ready.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
