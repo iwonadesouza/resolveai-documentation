@@ -31,85 +31,57 @@ The platform also includes an AI response assistant that generates suggested rep
 
 ResolveAI provides the following core capabilities.
 
+## Key Features
+
+ResolveAI provides a centralized workspace for managing customer support requests and assisting agents with customer communications.
+
 ### Dashboard
 
-The dashboard provides an overview of customer support activity.
+The dashboard provides an overview of ticket activity.
 
-You can use the dashboard to:
+Users can:
 
 - View ticket statistics.
-- Monitor open, pending, and resolved tickets.
-- Review recent ticket activity.
-- Track key support performance indicators.
-
-The information available depends on your assigned user role.
+- Review ticket status information.
+- Access recently created tickets.
+- Navigate to the Tickets module.
 
 ### Ticket Management
 
-The ticket management module provides a centralized location for handling customer support requests.
+The Tickets module provides tools for reviewing and managing customer support requests.
 
-You can use it to:
+Users can:
 
-- Create tickets manually.
-- Access customer-submitted tickets.
-- View ticket details and conversation history.
-- Assign tickets to support agents, if your role permits.
-- Set ticket priorities.
-- Update ticket statuses.
-- Resolve customer inquiries.
+- View available tickets.
+- Search for tickets.
+- Filter tickets by status and priority.
+- View ticket details.
+- Assign tickets to support agents.
+- Update ticket priorities and statuses.
+- Review ticket conversation history.
 
-Each ticket receives a unique identifier that helps users locate and track the request.
+**Note:** Ticket creation is not yet implemented in the current prototype.
+
+### Conversation History
+
+Each ticket includes a conversation history that displays customer messages and agent responses.
+
+Agents can review previous messages and add replies through the conversation interface.
+
+The prototype demonstrates this workflow using predefined sample data.
 
 ### AI-Assisted Responses
 
-The AI response assistant helps agents prepare customer responses.
+The AI Response Assistant demonstrates how agents can review suggested customer responses.
 
-When you open a ticket, you can request an AI-generated response based on the ticket conversation.
+Agents can:
 
-You can:
+- View a predefined response suggestion.
+- Review the suggested content.
+- Approve or discard the suggestion.
 
-- Generate a suggested response.
-- Review the generated content.
-- Edit the suggestion.
-- Approve and send the response.
-- Discard a suggestion that is not suitable.
+**Important:** The prototype does not connect to a live AI service. Response suggestions use predefined sample content. Agents remain responsible for reviewing customer communications.
 
-**Important:** AI-generated responses are suggestions, not automatically approved customer communications. Review all generated content for accuracy and relevance before sending it.
-
-### Performance Analytics
-
-The Analytics module helps managers and administrators monitor support operations.
-
-Available metrics include:
-
-- Total tickets.
-- Open tickets.
-- Pending tickets.
-- Resolved tickets.
-- Average first response time.
-- Average resolution time.
-- Resolution rate.
-- Agent performance.
-
-You can use these metrics to understand support activity and identify areas that may require attention.
-
-### User and Role Management
-
-Administrators can manage access to ResolveAI by assigning roles to team members.
-
-The platform supports three user roles:
-
-- Administrator
-- Support Manager
-- Support Agent
-
-Each role provides access to different application features and capabilities.
-
-### Settings
-
-The Settings module provides account-level configuration options.
-
-Administrators can manage general account preferences and configure supported customer support form settings.
 
 ## Who Should Use ResolveAI?
 
@@ -152,37 +124,29 @@ Their responsibilities include:
 - Using AI-assisted response suggestions.
 - Resolving customer inquiries.
 
-## Understanding the ResolveAI Workspace
-
-The ResolveAI workspace contains the following primary navigation sections.
-
-| Navigation section | Description |
-|---|---|
-| Dashboard | Displays support activity and ticket statistics. |
-| Tickets | Provides access to ticket creation and management. |
-| Analytics | Displays support performance reports. |
-| Users | Provides user and role management options. |
-| Settings | Contains account and support configuration options. |
-
-The navigation options available to you depend on your assigned role.
-
-For example, Support Agents cannot access user administration or performance analytics.
 
 ## How ResolveAI Works
 
-ResolveAI supports customer inquiries throughout the ticket management lifecycle.
+The ResolveAI prototype demonstrates a basic customer support workflow using predefined sample tickets.
 
-A typical support workflow follows these steps:
+A typical workflow in the prototype follows these steps:
 
-1. **Ticket submission:** A customer submits a support request through the external support form, or an agent creates a ticket manually.
-2. **Ticket creation:** ResolveAI creates a ticket with a unique identifier and an initial Open status.
-3. **Ticket assignment:** A Manager or Administrator assigns the ticket to a support agent.
-4. **Ticket handling:** The assigned agent reviews the inquiry, updates the ticket, and works toward resolving the issue.
-5. **Response preparation:** The agent can prepare a response manually or request an AI-generated suggestion.
-6. **Response approval:** The agent reviews and approves the final response before sending it.
-7. **Ticket resolution:** The agent updates the ticket status to Resolved when the issue has been addressed.
+1. **Review tickets:** Open the Tickets module to view the available sample tickets.
+2. **Find a ticket:** Search for a ticket or filter the list by status or priority.
+3. **Review ticket details:** Open a ticket to view its information and conversation history.
+4. **Manage the ticket:** Update the ticket's assignee, priority, or status.
+5. **Prepare a response:** Review the conversation and use the AI Response Assistant to view a sample suggested response.
+6. **Review the AI suggestion:** Edit and approve the suggested response, or discard it.
+7. **Resolve the ticket:** Update the ticket status to Resolved when the issue has been addressed.
 
-Tickets can move between statuses as their circumstances change.
+**Prototype limitations:**
+
+- Tickets are provided as sample data. Customer-facing ticket submission and ticket creation are not implemented.
+- AI suggestions use predefined sample content. The prototype does not connect to a live AI service.
+- Ticket updates and conversation replies are held in memory and are not retained after a page refresh.
+- The prototype does not include a backend, database, or authentication system.
+
+The workflow demonstrates the intended support experience but does not represent a fully operational customer support platform.
 
 ### Understanding ticket statuses
 
@@ -192,7 +156,7 @@ ResolveAI supports four ticket statuses.
 |---|---|
 | Open | A new support request has been created and requires attention. |
 | In Progress | An agent is actively working on the ticket. |
-| Pending | The ticket is waiting for additional information or action. |
+| Pending | The ticket is waiting for a response or additional information from the customer. |
 | Resolved | The issue has been addressed. |
 
 ### Understanding ticket priorities
@@ -216,53 +180,39 @@ The AI assistant analyzes the available ticket conversation and generates a sugg
 
 The agent remains responsible for reviewing the suggestion before sending it.
 
-### Important considerations
+## Understanding AI-Assisted Responses
 
-- AI-generated content may contain inaccurate or incomplete information.
-- Suggestions should be checked against the customer's actual inquiry.
-- Agents can edit or discard generated suggestions.
-- ResolveAI does not automatically send AI-generated responses.
-- Human approval is required before a response is sent.
+The ResolveAI prototype includes an AI Response Assistant that demonstrates how support agents can review suggested customer responses.
 
-Use AI suggestions as a starting point for preparing customer communications, not as a replacement for agent judgment.
+The assistant displays predefined sample content based on an example customer inquiry. Agents can edit the suggestion, approve it, and use the simulated send action.
 
-## User Roles and Permissions
+### Review and approval
 
-ResolveAI uses role-based access control to determine which features users can access.
+The prototype demonstrates the following review process:
 
-| Capability | Administrator | Manager | Agent |
-|---|:---:|:---:|:---:|
-| View dashboard | Yes | Yes | Yes |
-| View all tickets | Yes | Yes | No |
-| View assigned tickets | Yes | Yes | Yes |
-| Create tickets | Yes | Yes | Yes |
-| Assign tickets | Yes | Yes | No |
-| Resolve tickets | Yes | Yes | Yes |
-| Use AI suggestions | Yes | Yes | Yes |
-| View analytics | Yes | Yes | No |
-| Invite users | Yes | No | No |
-| Manage roles | Yes | No | No |
-| Configure settings | Yes | No | No |
+- View the sample AI response.
+- Edit the suggested content.
+- Approve the response after reviewing it.
+- Simulate sending the approved response.
+- Review the suggestion again if changes are made after approval.
 
-Your assigned role determines the navigation options and actions available in your workspace.
+**Important:** The prototype does not use a live AI service or generate responses dynamically. The suggested content is predefined sample text. The send action is simulated and does not deliver a message to a customer.
 
-If you cannot access a feature, contact your ResolveAI Administrator to verify your permissions.
 
 ## Product Limitations
 
-The ResolveAI MVP provides core customer support and ticket management functionality.
+The current ResolveAI prototype is a frontend demonstration built with HTML, CSS, and JavaScript. It uses predefined sample data to demonstrate the main ticket-management workflows.
 
-The following capabilities are outside the scope of this product version:
+The following limitations apply:
 
-- Third-party CRM integrations.
-- Advanced workflow automation.
-- Multiple workspaces.
-- Custom AI model training.
-- Automatic AI-generated response delivery.
-- Payment processing and subscription management.
-- Advanced enterprise security controls.
+- **No backend or database:** The prototype does not connect to a server or database.
+- **No authentication:** Users do not sign in through a functioning authentication system.
+- **No ticket creation:** The Create Ticket button is a placeholder. New tickets cannot be submitted.
+- **No persistent updates:** Ticket changes and conversation replies are held in memory and are lost when the page is refreshed.
+- **No live AI integration:** The AI Response Assistant displays predefined sample content rather than generating responses through an AI service.
+- **No actual message delivery:** The response approval and send workflow is simulated. Messages are not delivered to customers.
 
-The AI response assistant also has limitations. Generated suggestions may require correction or additional context before they are suitable for customer communication.
+The prototype is intended to demonstrate the interface and document the proposed product experience. It is not a production-ready customer support platform.
 
 ## Getting Started
 
@@ -278,20 +228,11 @@ For more information, refer to the following documentation:
 - [Getting Started](getting-started/sign-in.md)
 - [Dashboard Guide](user-guides/dashboard.md)
 - [Ticket Management Guide](user-guides/ticket-management.md)
-- [AI Responses Guide](user-guides/ai-responses.md)
-- [User Management Guide](administration/user-management.md)
 
-## Related Documentation
 
-| Document | Description |
-|---|---|
-| Getting Started | Learn how to access ResolveAI. |
-| Dashboard Guide | Understand dashboard metrics and activity. |
-| Ticket Management Guide | Learn how to create and manage tickets. |
-| Customer Support Form Guide | Learn how customers submit support requests. |
-| AI Responses Guide | Learn how to generate and review AI suggestions. |
-| Analytics Guide | Understand support performance reports. |
-| User Management Guide | Learn how to manage users and roles. |
-| Settings Guide | Learn how to configure account preferences. |
-| Troubleshooting | Find solutions to common problems. |
+
+
+
+
+
 

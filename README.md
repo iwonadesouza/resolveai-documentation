@@ -32,6 +32,7 @@ The project includes the following documentation:
 ## Interactive Prototype
 
 A lightweight frontend prototype demonstrates selected ResolveAI workflows.
+[View the ResolveAI Prototype](https://iwonadesouza.github.io/resolveai-documentation/)
 
 ### Implemented Features
 
