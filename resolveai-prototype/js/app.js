@@ -226,6 +226,7 @@ tickets: `
 `,
 };
 
+
 const ticketRecords = [
     {
         id: "1042",
@@ -233,7 +234,21 @@ const ticketRecords = [
         customer: "Alex Morgan",
         assignee: "Sarah Lee",
         priority: "Urgent",
-        status: "Open"
+        status: "Open",
+        conversations: [
+            {
+                sender: "Alex Morgan",
+                role: "Customer",
+                message: "Hello, I am unable to access my account. I have tried resetting my password, but I still cannot log in. Could you please help?",
+                timestamp: "2026-12-14T09:15:00"
+            },
+            {
+                sender: "Sarah Lee",
+                role: "Agent",
+                message: "Hello Alex, thank you for contacting us. I'm sorry you're experiencing this issue. We will investigate your account access and get back to you shortly.",
+                timestamp: "2026-12-14T09:30:00"
+            }
+        ]
     },
     {
         id: "1041",
@@ -241,7 +256,21 @@ const ticketRecords = [
         customer: "Chris Taylor",
         assignee: "James Wilson",
         priority: "Medium",
-        status: "Pending"
+        status: "Pending",
+        conversations: [
+            {
+                sender: "Chris Taylor",
+                role: "Customer",
+                message: "I noticed an unexpected charge on my latest invoice. Could you explain what this charge is for?",
+                timestamp: "2026-12-13T10:20:00"
+            },
+            {
+                sender: "James Wilson",
+                role: "Agent",
+                message: "Hello Chris, we are reviewing the invoice details and will update you once we have more information.",
+                timestamp: "2026-12-13T11:00:00"
+            }
+        ]
     },
     {
         id: "1040",
@@ -249,7 +278,21 @@ const ticketRecords = [
         customer: "Maria Garcia",
         assignee: "Sarah Lee",
         priority: "High",
-        status: "In Progress"
+        status: "In Progress",
+        conversations: [
+            {
+                sender: "Maria Garcia",
+                role: "Customer",
+                message: "Our API integration is returning an authentication error. This started happening after our latest configuration update.",
+                timestamp: "2026-12-14T08:45:00"
+            },
+            {
+                sender: "Sarah Lee",
+                role: "Agent",
+                message: "Thank you for sharing those details. We are reviewing the authentication configuration and will investigate the issue.",
+                timestamp: "2026-12-14T09:10:00"
+            }
+        ]
     },
     {
         id: "1039",
@@ -257,7 +300,21 @@ const ticketRecords = [
         customer: "David Brown",
         assignee: "Emma Clark",
         priority: "Low",
-        status: "Resolved"
+        status: "Resolved",
+        conversations: [
+            {
+                sender: "David Brown",
+                role: "Customer",
+                message: "I need help updating the contact information associated with my account.",
+                timestamp: "2026-12-11T14:00:00"
+            },
+            {
+                sender: "Emma Clark",
+                role: "Agent",
+                message: "Your contact information has been updated successfully. Please check your account profile.",
+                timestamp: "2026-12-11T14:30:00"
+            }
+        ]
     },
     {
         id: "1038",
@@ -265,7 +322,15 @@ const ticketRecords = [
         customer: "Olivia Martin",
         assignee: "James Wilson",
         priority: "Medium",
-        status: "Open"
+        status: "Open",
+        conversations: [
+            {
+                sender: "Olivia Martin",
+                role: "Customer",
+                message: "I requested a password reset email but haven't received it yet. Could you check?",
+                timestamp: "2026-12-14T11:00:00"
+            }
+        ]
     },
     {
         id: "1037",
@@ -273,9 +338,24 @@ const ticketRecords = [
         customer: "Noah Wilson",
         assignee: "Emma Clark",
         priority: "Urgent",
-        status: "In Progress"
+        status: "In Progress",
+        conversations: [
+            {
+                sender: "Noah Wilson",
+                role: "Customer",
+                message: "My payment keeps failing even though my card details are correct. I need assistance completing the transaction.",
+                timestamp: "2026-12-14T10:15:00"
+            },
+            {
+                sender: "Emma Clark",
+                role: "Agent",
+                message: "Hello Noah, we are investigating the payment failure. We will share an update as soon as we identify the cause.",
+                timestamp: "2026-12-14T10:40:00"
+            }
+        ]
     }
 ];
+
 
 
 // =====================================
@@ -604,6 +684,57 @@ function renderTicketDetails(ticketId) {
             ></p>
         </div>
 
+<div class="dashboard-section conversation-section">
+    <div class="section-heading">
+        <h2>Conversation History</h2>
+        <span>${ticket.conversations.length} messages</span>
+    </div>
+
+    <div class="conversation-thread">
+        ${ticket.conversations.map(message => `
+            <div class="conversation-message ${message.role.toLowerCase()}">
+                <div class="message-header">
+                    <strong>${message.sender}</strong>
+                    <span class="message-role">${message.role}</span>
+                    <time datetime="${message.timestamp}">
+                        ${new Date(message.timestamp).toLocaleString("en-IN", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit"
+                        })}
+                    </time>
+                </div>
+
+                <p>${message.message}</p>
+            </div>
+        `).join("")}
+
+    </div>
+
+    <form class="reply-composer" id="reply-form">
+        <label for="reply-message">Write a reply</label>
+
+        <textarea
+            id="reply-message"
+            rows="4"
+            placeholder="Type your response to the customer..."
+            required
+        ></textarea>
+
+        <div class="reply-actions">
+            <span>Replying as ${ticket.assignee}</span>
+
+            <button type="submit" class="primary-button">
+                Send Reply
+            </button>
+        </div>
+
+        <p id="reply-feedback" class="save-message" aria-live="polite"></p>
+    </form>
+</div>
+
 <div class="dashboard-section ai-response-section">
     <div class="section-heading">
         <h2>AI Response Assistant</h2>
@@ -680,6 +811,40 @@ Thank you for your patience.</textarea>
                 .textContent = "Ticket changes updated successfully.";
         });
       
+    // =====================================
+    // Ticket Conversation Reply
+    // =====================================
+
+    const replyForm = document.getElementById("reply-form");
+    const replyInput = document.getElementById("reply-message");
+
+    replyForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const messageText = replyInput.value.trim();
+        const feedback = document.getElementById("reply-feedback");
+
+        if (!messageText) {
+            feedback.textContent = "Please enter a message before sending.";
+            return;
+        }
+
+        // Add the new reply to the selected ticket
+        ticket.conversations.push({
+            sender: ticket.assignee,
+            role: "Agent",
+            message: messageText,
+            timestamp: new Date().toISOString()
+        });
+
+        // Refresh the conversation display
+        renderTicketDetails(ticketId);
+
+        // Display confirmation
+        document.getElementById("reply-feedback").textContent =
+            "Reply added successfully (demo only).";
+    });
+
     // =====================================
     // AI Response Approval Workflow
     // =====================================

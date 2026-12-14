@@ -858,3 +858,150 @@ input {
         flex-direction: column;
     }
 }
+
+
+/* =====================================
+   Ticket Conversation History
+===================================== */
+
+.conversation-section {
+    margin-top: 24px;
+}
+
+.conversation-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.conversation-message {
+    padding: 18px;
+    border-radius: 10px;
+    max-width: 85%;
+}
+
+.conversation-message.customer {
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    align-self: flex-start;
+}
+
+.conversation-message.agent {
+    background-color: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    align-self: flex-end;
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.message-header strong {
+    color: #172554;
+    font-size: 14px;
+}
+
+.message-role {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background-color: #E2E8F0;
+    color: #475569;
+}
+
+.conversation-message.agent .message-role {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.message-header time {
+    font-size: 12px;
+    color: #64748B;
+    margin-left: auto;
+}
+
+.conversation-message p {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+/* Responsive conversation layout */
+
+@media (max-width: 600px) {
+    .conversation-message {
+        max-width: 100%;
+    }
+
+    .message-header {
+        gap: 8px;
+    }
+
+    .message-header time {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* =====================================
+   Ticket Reply Composer
+===================================== */
+
+.reply-composer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.reply-composer label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #172554;
+}
+
+.reply-composer textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.reply-composer textarea:focus {
+    outline: none;
+    border-color: #3157D5;
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.1);
+}
+
+.reply-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.reply-actions span {
+    font-size: 13px;
+    color: #64748B;
+}
+
+@media (max-width: 600px) {
+    .reply-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
